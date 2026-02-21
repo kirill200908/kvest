@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Квест</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #111;
+            color: white;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .box {
+            text-align: center;
+            background: #222;
+            padding: 40px;
+            border-radius: 12px;
+            width: 300px;
+        }
+
+        .question-text {
+            color: #FFD700;  /* Золотой цвет */
+            margin-bottom: 25px;
+            font-size: 24px;  /* Увеличенный размер */
+            font-weight: bold;
+            text-shadow: 0 0 10px rgba(255, 215, 0, 0.3);
+            line-height: 1.4;
+        }
+
+        input {
+            padding: 10px;
+            width: 100%;
+            margin-top: 10px;
+            border-radius: 6px;
+            border: none;
+            box-sizing: border-box;
+        }
+
+        button {
+            margin-top: 15px;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 6px;
+            background: #4CAF50;
+            color: white;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+    </style>
+</head>
+<body>
+
+<div class="box" id="box">
+    <div class="question-text" id="questionText">Где мы стояли под крышей во время дождя?</div>
+    <input type="text" id="answer" placeholder="Введите вкус...">
+    <button onclick="check()">Проверить</button>
+</div>
+
+<script>
+    let step = 1;
+
+    function check() {
+        let value = document.getElementById("answer").value.trim().toLowerCase();
+
+        if (step === 1 && value === "голубая малина") {
+            step = 2;
+            document.getElementById("questionText").innerText = "В каком парке мы гуляли?";
+            document.getElementById("answer").value = "";
+            document.getElementById("answer").placeholder = "циферки...";
+        }
+        else if (step === 2 && value === "0.4") {
+            step = 3;
+            document.getElementById("questionText").innerText = "где я купил карик?";
+            document.getElementById("answer").value = "";
+            document.getElementById("answer").placeholder = "номер шкафчика";
+        }
+        else if (step === 3 && value === "11") {
+            step = 4;
+            document.getElementById("questionText").innerText = "где самая вкусная шаурма?";
+            document.getElementById("answer").value = "";
+            document.getElementById("answer").placeholder = "название...";
+        }
+        else if (step === 4 && value === "шаурмачная") {  // Здесь впишите правильный ответ
+            document.getElementById("box").innerHTML = "<h1>Поздравляю 🎉</h1><p>Ты прошёл все этапы!</p>";
+        }
+        else {
+            alert("Неправильно! Попробуй ещё раз.");
+        }
+    }
+</script>
+
+</body>
+</html>
